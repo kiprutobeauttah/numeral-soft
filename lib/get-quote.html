@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Get a Quote - Numeral-soft</title>
+    <link rel="stylesheet" href="css/quote.css" />
+    <link rel="icon" type="image/x-icon" href="/assets/imgs/favicon.png" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>Numeral-soft</h1>
+      <nav>
+        <ul>
+          <li onclick="window.location.href='../index.html'">Home</li>
+          <li>About-us</li>
+          <li>our-services</li>
+          <li>Our-customers</li>
+          <li>Walk-with-us</li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="quote-container">
+      <div class="quote-header">
+        <h1>Get a Quote</h1>
+        <p>Tell us about your project and we'll provide you with a detailed quote within 24 hours.</p>
+      </div>
+
+      <form class="quote-form" method="post" action="submit-quote.php">
+        <div class="form-section">
+          <h2>Contact Information</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullname">Full Name *</label>
+              <input type="text" id="fullname" name="fullname" placeholder="John Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" placeholder="john@example.com" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label for="company">Company Name</label>
+              <input type="text" id="company" name="company" placeholder="Your Company" />
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Project Details</h2>
+          
+          <div class="form-group">
+            <label for="service">Service Type *</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option value="web-development">Web Development</option>
+              <option value="mobile-app">Mobile App Development</option>
+              <option value="software-development">Custom Software Development</option>
+              <option value="ui-ux-design">UI/UX Design</option>
+              <option value="system-management">System Management</option>
+              <option value="consulting">IT Consulting</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Estimated Budget *</label>
+            <select id="budget" name="budget" required>
+              <option value="">Select budget range</option>
+              <option value="under-5k">Under $5,000</option>
+              <option value="5k-10k">$5,000 - $10,000</option>
+              <option value="10k-25k">$10,000 - $25,000</option>
+              <option value="25k-50k">$25,000 - $50,000</option>
+              <option value="50k-100k">$50,000 - $100,000</option>
+              <option value="over-100k">Over $100,000</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="timeline">Project Timeline *</label>
+            <select id="timeline" name="timeline" required>
+              <option value="">Select timeline</option>
+              <option value="urgent">Urgent (1-2 weeks)</option>
+              <option value="short">Short term (1-2 months)</option>
+              <option value="medium">Medium term (3-6 months)</option>
+              <option value="long">Long term (6+ months)</option>
+              <option value="flexible">Flexible</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Project Description *</label>
+            <textarea 
+              id="description" 
+              name="description" 
+              rows="6" 
+              placeholder="Please describe your project requirements, goals, and any specific features you need..."
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="attachment">Attach Documents (Optional)</label>
+            <input type="file" id="attachment" name="attachment" accept=".pdf,.doc,.docx,.txt" />
+            <small>Accepted formats: PDF, DOC, DOCX, TXT (Max 5MB)</small>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Additional Information</h2>
+          
+          <div class="form-group">
+            <label>How did you hear about us?</label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="source" value="search" />
+                <span>Search Engine</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="source" value="social" />
+                <span>Social Media</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="source" value="referral" />
+                <span>Referral</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="source" value="other" />
+                <span>Other</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" name="newsletter" />
+              <span>Subscribe to our newsletter for updates and insights</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Submit Quote Request</button>
+          <button type="button" class="cancel-btn" onclick="window.location.href='../index.html'">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <footer class="footer">
+      <p>Numeral &copy; 2025. All rights reserved. <i>By Beauttah</i></p>
+    </footer>
+  </body>
+</html>

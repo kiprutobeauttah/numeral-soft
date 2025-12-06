@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Numeral-soft</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="icon" type="image/x-icon" href="/assets/imgs/favicon.png" />
+  </head>
+  <body>
+    <h1>Welcome Back</h1>
+    
+    <div class="login-page">
+      <img src="/assets/imgs/favicon.png" alt="Login Image" />
+      <form class="login-form" method="post" action="dashboard.html">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required />
+
+        <label for="email">Email</label>
+        <input type="text" id="email" name="email" placeholder="Enter your email" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required />
+        
+        <p style="text-align: right; margin-top: -10px;"><a href="forgot-password.html" style="font-size: 13px;">Forgot password?</a></p>
+        
+        <input type="submit" value="Login" />
+      </form>
+      
+      <p>Don't have an account? <a href="register.html">Register</a></p>
+      
+      <p>or</p>
+      
+      <button onclick="window.location.href='biometric-login.html'">Login with Biometrics</button>
+      <button onclick="window.location.href='otp.html'" style="margin-top: 10px;">Login with OTP</button>
+    </div>
+    
+    <footer>
+      <p>&copy; 2025 Numeral-soft. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

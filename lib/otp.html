@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OTP Verification - Numeral-soft</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="icon" type="image/x-icon" href="/assets/imgs/favicon.png" />
+    <style>
+      .otp-inputs {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin: 30px 0;
+      }
+      
+      .otp-inputs input {
+        width: 50px;
+        height: 50px;
+        text-align: center;
+        font-size: 24px;
+        font-weight: 600;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        outline: none;
+        transition: all 0.2s ease;
+      }
+      
+      .otp-inputs input:focus {
+        border-color: #1a202c;
+        box-shadow: 0 0 0 3px rgba(26, 32, 44, 0.05);
+      }
+      
+      .resend-link {
+        color: #1a202c;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      
+      .resend-link:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Verify OTP</h1>
+    
+    <div class="login-page">
+      <p style="margin-bottom: 20px; color: #4a5568; line-height: 1.6;">
+        We've sent a verification code to your email address.
+      </p>
+      
+      <form class="login-form" method="post" action="dashboard.html">
+        <label>Enter OTP Code</label>
+        <div class="otp-inputs">
+          <input type="text" maxlength="1" name="otp1" required />
+          <input type="text" maxlength="1" name="otp2" required />
+          <input type="text" maxlength="1" name="otp3" required />
+          <input type="text" maxlength="1" name="otp4" required />
+          <input type="text" maxlength="1" name="otp5" required />
+          <input type="text" maxlength="1" name="otp6" required />
+        </div>
+        
+        <input type="submit" value="Verify" />
+      </form>
+      
+      <p>Didn't receive the code? <a href="#" class="resend-link">Resend</a></p>
+      
+      <p style="margin-top: 20px;"><a href="login.html">Back to Login</a></p>
+    </div>
+    
+    <footer>
+      <p>&copy; 2025 Numeral-soft. All rights reserved.</p>
+    </footer>
+    
+    <script>
+      // Auto-focus next input
+      const inputs = document.querySelectorAll('.otp-inputs input');
+      inputs.forEach((input, index) => {
+        input.addEventListener('input', (e) => {
+          if (e.target.value.length === 1 && index < inputs.length - 1) {
+            inputs[index + 1].focus();
+          }
+        });
+        
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && e.target.value === '' && index > 0) {
+            inputs[index - 1].focus();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

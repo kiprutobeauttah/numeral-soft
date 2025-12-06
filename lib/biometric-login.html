@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biometric Login - Numeral-soft</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="icon" type="image/x-icon" href="/assets/imgs/favicon.png" />
+    <style>
+      .biometric-container {
+        margin: 40px 0;
+      }
+      
+      .biometric-icon {
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 30px;
+        border-radius: 50%;
+        background-color: #f7fafc;
+        border: 3px solid #e2e8f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .biometric-icon::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle, rgba(26, 32, 44, 0.05) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      
+      .biometric-icon:hover::before {
+        opacity: 1;
+      }
+      
+      .biometric-icon svg {
+        width: 70px;
+        height: 70px;
+        fill: #4a5568;
+        transition: all 0.3s ease;
+      }
+      
+      .biometric-icon:hover {
+        background-color: #1a202c;
+        border-color: #1a202c;
+        transform: scale(1.05);
+        box-shadow: 0 8px 24px rgba(26, 32, 44, 0.15);
+      }
+      
+      .biometric-icon:hover svg {
+        fill: white;
+      }
+      
+      .biometric-icon:active {
+        transform: scale(0.98);
+      }
+      
+      .biometric-icon.authenticating {
+        animation: pulse 1.5s ease-in-out infinite;
+      }
+      
+      @keyframes pulse {
+        0%, 100% {
+          transform: scale(1);
+          box-shadow: 0 0 0 0 rgba(26, 32, 44, 0.4);
+        }
+        50% {
+          transform: scale(1.05);
+          box-shadow: 0 0 0 15px rgba(26, 32, 44, 0);
+        }
+      }
+      
+      .status-message {
+        color: #4a5568;
+        font-size: 15px;
+        font-weight: 500;
+        margin-top: 20px;
+        min-height: 24px;
+        transition: all 0.3s ease;
+      }
+      
+      .status-message.success {
+        color: #22c55e;
+      }
+      
+      .status-message.error {
+        color: #ef4444;
+      }
+      
+      .status-message.authenticating {
+        color: #1a202c;
+      }
+      
+      .security-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background-color: #f7fafc;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        color: #4a5568;
+        margin-top: 20px;
+        border: 1px solid #e2e8f0;
+      }
+      
+      .security-badge svg {
+        width: 16px;
+        height: 16px;
+        fill: #22c55e;
+      }
+      
+      .alternative-methods {
+        margin-top: 40px;
+        padding-top: 30px;
+        border-top: 1px solid #e2e8f0;
+      }
+      
+      .alternative-methods p {
+        margin-bottom: 20px;
+        color: #4a5568;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      
+      .method-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Biometric Login</h1>
+    
+    <div class="login-page">
+      <p style="margin-bottom: 10px; color: #4a5568; line-height: 1.6; font-size: 15px;">
+        Authenticate using your device's biometric sensor for secure access.
+      </p>
+      
+      <div class="biometric-container">
+        <div class="biometric-icon" id="biometricBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 1C8.676 1 6 3.676 6 7c0 2.973 2.164 5.433 5 5.91V17c0 .552.448 1 1 1s1-.448 1-1v-4.09c2.836-.477 5-2.937 5-5.91 0-3.324-2.676-6-6-6zm0 10c-2.206 0-4-1.794-4-4s1.794-4 4-4 4 1.794 4 4-1.794 4-4 4zm-1 12h2v2h-2v-2zm-4-4h2v2H7v-2zm8 0h2v2h-2v-2z"/>
+          </svg>
+        </div>
+        
+        <p class="status-message" id="statusMessage">Touch the sensor to authenticate</p>
+        
+        <div class="security-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+          </svg>
+          <span>Secure Authentication</span>
+        </div>
+      </div>
+      
+      <div class="alternative-methods">
+        <p>Alternative login methods</p>
+        <div class="method-buttons">
+          <button onclick="window.location.href='login.html'">Login with Password</button>
+          <button onclick="window.location.href='otp.html'">Login with OTP</button>
+        </div>
+      </div>
+    </div>
+    
+    <footer>
+      <p>&copy; 2025 Numeral-soft. All rights reserved.</p>
+    </footer>
+    
+    <script>
+      const biometricBtn = document.getElementById('biometricBtn');
+      const statusMessage = document.getElementById('statusMessage');
+      
+      biometricBtn.addEventListener('click', async () => {
+        // Add authenticating state
+        biometricBtn.classList.add('authenticating');
+        statusMessage.textContent = 'Authenticating...';
+        statusMessage.className = 'status-message authenticating';
+        
+        // Disable button during authentication
+        biometricBtn.style.pointerEvents = 'none';
+        
+        // Simulate biometric authentication
+        setTimeout(() => {
+          // Check if Web Authentication API is available
+          if (window.PublicKeyCredential) {
+            // Success state
+            biometricBtn.classList.remove('authenticating');
+            statusMessage.textContent = '✓ Authentication successful!';
+            statusMessage.className = 'status-message success';
+            
+            // Redirect after success
+            setTimeout(() => {
+              window.location.href = 'dashboard.html';
+            }, 1200);
+          } else {
+            // Error state
+            biometricBtn.classList.remove('authenticating');
+            statusMessage.textContent = '✗ Biometric authentication not supported on this device';
+            statusMessage.className = 'status-message error';
+            biometricBtn.style.pointerEvents = 'auto';
+            
+            // Reset after error
+            setTimeout(() => {
+              statusMessage.textContent = 'Touch the sensor to authenticate';
+              statusMessage.className = 'status-message';
+            }, 3000);
+          }
+        }, 1800);
+      });
+      
+      // Add keyboard support
+      biometricBtn.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          biometricBtn.click();
+        }
+      });
+      
+      // Make it focusable
+      biometricBtn.setAttribute('tabindex', '0');
+      biometricBtn.setAttribute('role', 'button');
+      biometricBtn.setAttribute('aria-label', 'Authenticate with biometrics');
+    </script>
+  </body>
+</html>

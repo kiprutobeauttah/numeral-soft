@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - Numeral-soft</title>
+    <link rel="stylesheet" href="css/login.css" />
+    <link rel="icon" type="image/x-icon" href="/assets/imgs/favicon.png" />
+  </head>
+  <body>
+    <h1>Create Account</h1>
+    
+    <div class="login-page">
+      <form class="login-form" method="post" action="dashboard.html">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required />
+
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Choose a username" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a password" required />
+
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" name="confirm-password" placeholder="Confirm your password" required />
+        
+        <input type="submit" value="Register" />
+      </form>
+      
+      <p>Already have an account? <a href="login.html">Login</a></p>
+      
+      <p>or</p>
+      
+      <button onclick="window.location.href='biometric-login.html'">Register with Biometrics</button>
+    </div>
+    
+    <footer>
+      <p>&copy; 2025 Numeral-soft. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
